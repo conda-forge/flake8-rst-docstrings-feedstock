@@ -1,6 +1,6 @@
 {% set name = "flake8-rst-docstrings" %}
-{% set version = "0.4.0" %}
-{% set sha256 = "a885cccfac9ff9b1e6d062ac0f8ba79a63fd0cf0fdcf220a5e3d7e6378acc7d0" %}
+{% set version = "0.4.1" %}
+{% set sha256 = "db625cb5bb0b11f9392916d8548874ff7efa41e3e9dd80fd272df6610b499f48" %}
 
 package:
   name: {{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   fn: {{ name }}-{{ version }}.tar.gz
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name | replace('-', '_') }}-{{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name | replace('-', '_') }}-{{ version }}.tar.gz
   sha256: {{ sha256 }}
 
 build:
@@ -20,11 +20,11 @@ requirements:
   host:
     - python {{ python_min }}
     - pip
+    - setuptools >=61
   run:
     - python >={{ python_min }}
     - flake8 >=3
     - restructuredtext_lint
-    - docutils
     - pygments
 
 test:
